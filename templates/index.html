@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="A friendly coding tutor that helps you learn by building, one small step at a time.">
+  <title>Little Loop — your coding classroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="#" data-view="home">
+        <span class="brand-mark">&lt;/&gt;</span><span>little<span class="brand-light">loop</span></span>
+      </a>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> <span data-i18n="navClassroom">My classroom</span></button>
+        <button class="nav-item" data-view="courses"><span class="nav-icon">▤</span> <span data-i18n="navCourses">Explore courses</span></button>
+        <button class="nav-item" data-view="games"><span class="nav-icon">◆</span> Coding games</button>
+        <button class="nav-item" data-view="tutor"><span class="nav-icon nav-spark">✳</span> <span data-i18n="navTutor">Ask your tutor</span></button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-label history-heading">RECENT SESSIONS <button id="new-session" aria-label="New session" title="New session">+</button></div>
+      <div class="session-list" id="session-list"></div>
+      <div class="sidebar-bottom">
+        <div class="profile-avatar" id="profile-avatar">A</div>
+        <div class="profile-info"><strong id="profile-name">Learner</strong><span>Curious mind</span></div>
+        <button class="icon-button logout-button" id="logout-button" aria-label="Sign out" title="Sign out">↗</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="mobile-menu" class="icon-button mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs"><span>My space</span><span class="crumb-divider">/</span><strong id="breadcrumb-current">Classroom</strong></div>
+        <div class="topbar-right">
+          <label class="language-picker" for="language-select">
+            <span class="language-icon" aria-hidden="true">文</span>
+            <select id="language-select" aria-label="Website language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="te">తెలుగు</option>
+            </select>
+          </label>
+          <div class="streak-pill"><span>✦</span> <strong id="progress-count">0</strong><span data-i18n="lessonsDone">lessons done</span></div>
+          <div class="header-avatar" id="header-avatar">A</div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="view-panel" id="home-view">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow" data-i18n="welcomeEyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+              <h1><span data-i18n="hey">Hey</span>, <span id="welcome-name">learner</span> <span class="wave">✳</span></h1>
+              <p class="welcome-subtitle" data-i18n="welcomeSubtitle">A little progress adds up to something big. Ready when you are.</p>
+            </div>
+            <div class="welcome-doodle" aria-hidden="true"><span>01</span><span>{ }</span><span>;</span></div>
+          </div>
+
+          <section class="tutor-banner">
+            <div class="banner-copy">
+              <span class="banner-kicker"><span class="online-dot"></span><span id="tutor-mode">YOUR AI TUTOR IS HERE</span></span>
+              <h2 data-i18n="tutorBannerTitle">Stuck on something?<br>Let's figure it out together.</h2>
+              <p data-i18n="tutorBannerCopy">No silly questions. Just small hints, clear explanations, and your next “aha!” moment.</p>
+              <button class="button banner-button" data-view="tutor"><span data-i18n="startConversation">Start a conversation</span> <span>→</span></button>
+            </div>
+            <div class="banner-art" aria-hidden="true">
+              <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+              <div class="art-code"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><br><span class="code-purple">def</span> learn():<br>&nbsp;&nbsp;<span class="code-yellow">return</span> <span class="code-green">"you got this"</span></div>
+              <div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✦</div><div class="art-pill">keep going!</div>
+            </div>
+          </section>
+
+          <div class="section-heading">
+            <div><p class="eyebrow" data-i18n="learningEyebrow">PICK UP A NEW SKILL</p><h2 data-i18n="learningPaths">Your learning paths</h2></div>
+            <button class="text-button see-all" data-view="courses"><span data-i18n="seeAllPaths">See all paths</span> <span>→</span></button>
+          </div>
+          <div class="course-grid" id="course-grid"></div>
+          <div class="bottom-note"><span>✿</span><p>Learning to code is a journey, not a race. <strong>You're doing great.</strong></p><span>✿</span></div>
+        </section>
+
+        <section class="view-panel hidden" id="courses-view">
+          <div class="page-heading"><p class="eyebrow" data-i18n="exploreEyebrow">FIND YOUR NEXT ADVENTURE</p><h1 data-i18n="exploreTitle">Explore learning paths</h1><p data-i18n="exploreCopy">Start anywhere. Follow your curiosity. Every small step counts.</p></div>
+          <div class="course-grid course-grid-full" id="all-course-grid"></div>
+        </section>
+
+        <section class="view-panel hidden" id="games-view">
+          <div class="page-heading">
+            <p class="eyebrow">PLAY, PRACTICE, PROGRESS</p>
+            <h1>Coding games</h1>
+            <p>Build recall and confidence with quick, friendly challenges.</p>
+          </div>
+          <div class="games-grid">
+            <article class="game-card">
+              <div class="game-icon violet">Aa</div>
+              <span class="course-tag">QUIZ</span>
+              <h3>Concept Sprint</h3>
+              <p>Answer five beginner coding questions as quickly as you can.</p>
+              <button class="course-open" id="concept-game">Start concept sprint →</button>
+            </article>
+            <article class="game-card">
+              <div class="game-icon amber">01</div>
+              <span class="course-tag">LOGIC</span>
+              <h3>Loop Logic</h3>
+              <p>Predict what a tiny loop will print before it runs.</p>
+              <button class="course-open" id="loop-game">Play loop logic →</button>
+            </article>
+            <article class="game-card">
+              <div class="game-icon teal">{ }</div>
+              <span class="course-tag">MEMORY</span>
+              <h3>Code Match</h3>
+              <p>Match a programming term with its meaning.</p>
+              <button class="course-open" id="match-game">Start code match →</button>
+            </article>
+          </div>
+          <section class="game-play hidden" id="game-play">
+            <div class="game-play-heading">
+              <div>
+                <p class="eyebrow" id="game-kicker">CHALLENGE</p>
+                <h2 id="game-title">Coding game</h2>
+              </div>
+              <div class="game-score">Score <strong id="game-score">0</strong></div>
+            </div>
+            <p class="game-question" id="game-question"></p>
+            <div class="game-options" id="game-options"></div>
+            <p class="game-feedback hidden" id="game-feedback" role="status"></p>
+            <button class="button button-primary game-next hidden" id="game-next">Next question <span>→</span></button>
+          </section>
+        </section>
+
+        <section class="view-panel hidden" id="tutor-view">
+          <div class="chat-layout">
+            <div class="chat-heading">
+              <div class="tutor-avatar">✳</div>
+              <div><p class="eyebrow" data-i18n="chatEyebrow">YOUR PERSONAL CODING BUDDY</p><h1 data-i18n="chatTitle">Let's work it out.</h1><p id="chat-mode-copy" data-i18n="chatModeCopy">Ask anything. We'll take it one step at a time.</p></div>
+              <button class="button button-outline new-chat-top" id="new-chat-top" data-i18n="newSession">＋ New session</button>
+            </div>
+            <div class="chat-card">
+              <div class="chat-messages" id="chat-messages" aria-live="polite">
+                <div class="empty-chat" id="empty-chat">
+                  <div class="empty-chat-icon">{ }</div>
+                  <h2>Every expert started somewhere.</h2>
+                  <p>Ask a question, share an error, or tell me what you're trying to build.</p>
+                  <div class="suggestion-list">
+                    <button class="suggestion-chip">Can you explain a for loop?</button>
+                    <button class="suggestion-chip">Help me understand functions</button>
+                    <button class="suggestion-chip">I have a bug I can't figure out</button>
+                  </div>
+                </div>
+              </div>
+              <form class="chat-composer" id="chat-form">
+                <textarea id="chat-input" rows="1" maxlength="4000" placeholder="Ask a question or share what you're working on..." aria-label="Message your tutor"></textarea>
+                <div class="composer-footer"><span>Be curious. There are no wrong questions.</span><button class="send-button" id="send-button" type="submit" aria-label="Send message">↑</button></div>
+              </form>
+            </div>
+            <p class="chat-privacy">Your conversations are private and saved to your account.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="lesson-overlay hidden" id="lesson-overlay">
+    <section class="lesson-dialog" role="dialog" aria-modal="true" aria-labelledby="lesson-title" tabindex="-1">
+      <button class="lesson-close" id="lesson-close" aria-label="Close lesson">×</button>
+      <p class="eyebrow" id="lesson-course"></p>
+      <h2 id="lesson-title"></h2>
+      <p class="lesson-explanation" id="lesson-explanation"></p>
+      <h3>Try this example</h3>
+      <pre class="lesson-code"><code id="lesson-code"></code></pre>
+      <div class="exercise-card"><strong>Your turn</strong><p id="lesson-exercise"></p></div>
+      <button class="button button-primary lesson-complete" id="lesson-complete">Mark lesson complete <span>✓</span></button>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
